@@ -3,6 +3,7 @@
 dist/
 build/
 .next/
+.next-*/
 *.log
 .DS_Store
 Thumbs.db
