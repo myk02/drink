@@ -9,6 +9,7 @@ interface WishlistContextValue {
   hydrated: boolean
   isWishlisted: (id: string) => boolean
   toggle: (id: string) => void
+  clear: () => void
 }
 
 const WishlistContext = createContext<WishlistContextValue | null>(null)
@@ -43,11 +44,13 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     wishlistStore.set(next)
   }, [])
 
+  const clear = useCallback(() => wishlistStore.set([]), [])
+
   const isWishlisted = useCallback((id: string) => ids.has(id), [ids])
 
   const value = useMemo(
-    () => ({ ids, count: ids.size, hydrated, isWishlisted, toggle }),
-    [ids, hydrated, isWishlisted, toggle]
+    () => ({ ids, count: ids.size, hydrated, isWishlisted, toggle, clear }),
+    [ids, hydrated, isWishlisted, toggle, clear]
   )
 
   return <WishlistContext.Provider value={value}>{children}</WishlistContext.Provider>

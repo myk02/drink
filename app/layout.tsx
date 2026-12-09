@@ -8,6 +8,7 @@ import { LenisProvider } from "@/components/lenis-provider"
 import ClickSpark from "@/components/click-spark"
 import { CartProvider } from "@/components/cart-provider"
 import { WishlistProvider } from "@/components/wishlist-provider"
+import { RecentlyViewedProvider } from "@/components/recently-viewed-provider"
 import { CartDrawer } from "@/components/cart-drawer"
 import { SiteChrome } from "@/components/site-chrome"
 import { Toaster } from "@/components/ui/sonner"
@@ -98,10 +99,12 @@ export default function RootLayout({
             >
               <CartProvider>
                 <WishlistProvider>
-                  <LenisProvider>
-                    <SiteChrome>{children}</SiteChrome>
-                  </LenisProvider>
-                  <CartDrawer />
+                  <RecentlyViewedProvider>
+                    <LenisProvider>
+                      <SiteChrome>{children}</SiteChrome>
+                    </LenisProvider>
+                    <CartDrawer />
+                  </RecentlyViewedProvider>
                 </WishlistProvider>
               </CartProvider>
             </ClickSpark>

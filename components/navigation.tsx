@@ -5,9 +5,10 @@ import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLenis } from "lenis/react"
-import { Menu, X, ShoppingCart } from "lucide-react"
+import { Menu, X, ShoppingCart, Heart } from "lucide-react"
 import { UserButton, useAuth, useClerk } from "@clerk/nextjs"
 import { useCart } from "@/components/cart-provider"
+import { useWishlist } from "@/components/wishlist-provider"
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
@@ -18,6 +19,7 @@ export function Navigation() {
   const { isSignedIn } = useAuth()
   const { openSignIn, openSignUp } = useClerk()
   const cart = useCart()
+  const wishlist = useWishlist()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -151,6 +153,22 @@ export function Navigation() {
               </motion.span>
             </Link>
           ))}
+          <Link
+            href="/wishlist"
+            className="relative p-3 -m-1 cursor-pointer"
+            aria-label={`Wishlist${wishlist.count > 0 ? ` (${wishlist.count} items)` : ""}`}
+          >
+            <Heart className={scrolled || !isHome ? "text-white/80 hover:text-[#AFFF00]" : "text-[#121212]/80"} />
+            {wishlist.hydrated && wishlist.count > 0 && (
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 min-w-[18px] min-h-[18px] px-1 bg-[#AFFF00] text-[#121212] text-[10px] font-black flex items-center justify-center"
+              >
+                {wishlist.count}
+              </motion.span>
+            )}
+          </Link>
           <button
             onClick={cart.openCart}
             className="relative p-3 -m-1 cursor-pointer"
@@ -195,6 +213,18 @@ export function Navigation() {
         </div>
 
         <div className="md:hidden flex items-center gap-1">
+          <Link
+            href="/wishlist"
+            className="relative p-3 -m-1 cursor-pointer"
+            aria-label={`Wishlist${wishlist.count > 0 ? ` (${wishlist.count} items)` : ""}`}
+          >
+            <Heart className={scrolled || !isHome ? "text-white/80" : "text-[#121212]/80"} />
+            {wishlist.hydrated && wishlist.count > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] min-h-[18px] px-1 bg-[#AFFF00] text-[#121212] text-[10px] font-black flex items-center justify-center">
+                {wishlist.count}
+              </span>
+            )}
+          </Link>
           <button
             onClick={cart.openCart}
             className="relative p-3 -m-1 cursor-pointer"

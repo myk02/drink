@@ -15,6 +15,8 @@ import { SITE_URL } from "@/lib/site"
 import { useCart } from "@/components/cart-provider"
 import { useWishlist } from "@/components/wishlist-provider"
 import { ProductReviews } from "@/components/product-reviews"
+import { RecentlyViewed } from "@/components/recently-viewed"
+import { useRecentlyViewed } from "@/components/recently-viewed-provider"
 import { getStockStatus, PRODUCT_FAQS } from "@/lib/shop-data"
 import { toast } from "sonner"
 import type { Doc } from "@/convex/_generated/dataModel"
@@ -42,6 +44,7 @@ function ShopSlugInner() {
   const all = useQuery(api.products.getActive)
   const cart = useCart()
   const wishlist = useWishlist()
+  const { track: trackRecentlyViewed } = useRecentlyViewed()
   const router = useRouter()
   const [qty, setQty] = useState(1)
   const [showShareCopied, setShowShareCopied] = useState(false)
@@ -55,6 +58,11 @@ function ShopSlugInner() {
     const t = window.setTimeout(() => setLoadTimedOut(true), 15000)
     return () => window.clearTimeout(t)
   }, [product])
+
+  const viewedProductId = product?._id
+  useEffect(() => {
+    if (viewedProductId) trackRecentlyViewed(viewedProductId)
+  }, [viewedProductId, trackRecentlyViewed])
 
   const stock = useMemo(() => (product ? getStockStatus(product) : { label: "Checking...", tone: "in" as const }), [product])
   const inCartQuantity = product ? cart.items.find((item) => item.productId === product._id)?.quantity ?? 0 : 0
@@ -380,6 +388,8 @@ function ShopSlugInner() {
             </div>
 
             <ProductReviews productId={product._id} productName={product.name} />
+
+            <RecentlyViewed excludeId={product._id} limit={4} />
           </div>
         </div>
 

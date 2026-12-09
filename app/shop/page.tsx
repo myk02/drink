@@ -17,6 +17,7 @@ import { formatKes, FREE_DELIVERY_THRESHOLD_KES } from "@/lib/delivery"
 import { SITE_URL } from "@/lib/site"
 import { useCart } from "@/components/cart-provider"
 import { useWishlist } from "@/components/wishlist-provider"
+import { RecentlyViewed } from "@/components/recently-viewed"
 import { getStockStatus, sortProducts, SORT_OPTIONS, FILTER_TYPES, CAN_FILTERS, FLAVOR_FILTERS, PRODUCT_FAQS, type SortValue } from "@/lib/shop-data"
 
 type Product = Doc<"products">
@@ -394,6 +395,8 @@ function ShopContent() {
                 <Link href="/events" className="text-[#AFFF00] hover:underline"> tasting events</Link> in Nairobi.
               </p>
             </div>
+
+            <RecentlyViewed />
           </div>
         </div>
       </div>
